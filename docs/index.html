@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Oura Trends Demo</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body data-mode="demo">
+  <header class="app-header">
+    <div class="topbar container">
+      <a class="brand" href="./" aria-label="Oura Trends home"><span class="brand-ring" aria-hidden="true"></span>Oura Trends</a>
+      <div class="sync-tools">
+        <span class="sync-label" id="sync-label" role="status">Loading data…</span>
+        <button class="refresh" id="refresh" type="button" title="Reload dashboard data"><span aria-hidden="true">↻</span> Refresh</button>
+      </div>
+    </div>
+    <div class="navigation container">
+      <nav id="views" aria-label="Dashboard views">
+        <button type="button" data-view="overview" aria-current="page">Overview</button>
+        <button type="button" data-view="sleep">Sleep</button>
+        <button type="button" data-view="activity">Activity</button>
+        <button type="button" data-view="recovery">Recovery</button>
+        <button type="button" data-view="data">Data</button>
+      </nav>
+      <fieldset class="period" id="period">
+        <legend class="sr-only">Date range</legend>
+        <label><input type="radio" name="period" value="7"><span>7 days</span></label>
+        <label><input type="radio" name="period" value="30"><span>30 days</span></label>
+        <label><input type="radio" name="period" value="90" checked><span>90 days</span></label>
+        <label><input type="radio" name="period" value="all"><span>All data</span></label>
+      </fieldset>
+    </div>
+  </header>
+  <main class="container">
+    <div class="heading">
+      <h1 id="view-title">Your Oura trends</h1>
+      <div class="heading-controls">
+        <p id="date-range"></p>
+        <label class="smoothing" title="Shorten breaks of four or more days while keeping the original dates">
+          <input type="checkbox" id="compact-gaps" checked> Compact gaps
+        </label>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div id="dashboard" aria-busy="true"></div>
+  </main>
+  <noscript><p class="container">Enable JavaScript to view the dashboard.</p></noscript>
+</body>
+</html>
